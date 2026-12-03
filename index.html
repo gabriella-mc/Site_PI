@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="icon" href="./img/favicon.ico" type="image/x-icon">
     <title>Relembrando o Contestado em Caçador</title>
@@ -21,7 +21,11 @@
                     <img src="./img/logo.png" alt="Logo">
                 </a>
             </div>
-            <nav class="menu">
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu"
+                aria-expanded="false" aria-controls="menuPrincipal">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="menu" id="menuPrincipal">
                 <a href="#galeria">Galeria</a>
                 <a href="#mapa">Mapa</a>
                 <a href="#linha-do-tempo">Linha do Tempo</a>
@@ -111,7 +115,7 @@
 
                     <div class="carousel-item active">
 
-                        <img src="./img/museu.jpg" class="d-block w-100" style="height:550px; object-fit:cover;"
+                        <img src="./img/museu.jpg" class="d-block w-100" 
                             alt="Caboclos">
 
                         <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
@@ -128,7 +132,7 @@
 
                     <div class="carousel-item">
 
-                        <img src="./img/trem2.jpeg" class="d-block w-100" style="height:550px; object-fit:cover;"
+                        <img src="./img/trem2.jpeg" class="d-block w-100" 
                             alt="Ferrovia">
 
                         <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
@@ -145,7 +149,7 @@
 
                     <div class="carousel-item">
 
-                        <img src="./img/trem-1.webp" class="d-block w-100" style="height:550px; object-fit:cover;"
+                        <img src="./img/trem-1.webp" class="d-block w-100" 
                             alt="Forças Federais">
 
                         <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
@@ -214,7 +218,7 @@
         <div class="mapa-container">
             <iframe
                 src="https://www.openstreetmap.org/export/embed.html?bbox=-51.0450%2C-26.7900%2C-50.9850%2C-26.7600&amp;layer=mapnik&amp;marker=-26.7753%2C-51.0142"
-                width="100%" height="450" style="border:0;">
+                width="100%" height="450" style="border:0;" loading="lazy" title="Mapa de Caçador - SC">
             </iframe>
         </div>
 
@@ -545,7 +549,7 @@
             <div class="row g-4">
 
                 <!-- Adeodato -->
-                <div class="col-md-3">
+                <div class="col-sm-6 col-lg-3">
                     <div class="card h-100">
                         <img src="img/adeodato.jpg" class="card-img-top" alt="Adeodato">
                         <div class="card-body">
@@ -557,7 +561,7 @@
                 </div>
 
                 <!-- Percival Farquhar -->
-                <div class="col-md-3">
+                <div class="col-sm-6 col-lg-3">
                     <div class="card h-100">
                         <img src="img/percival.jpg" class="card-img-top" alt="Percival Farquhar">
                         <div class="card-body">
@@ -569,7 +573,7 @@
                 </div>
 
                 <!-- Setembrino -->
-                <div class="col-md-3">
+                <div class="col-sm-6 col-lg-3">
                     <div class="card h-100">
                         <img src="img/General_Setembrino_de_Carvalho.jpg" class="card-img-top"
                             alt="General Setembrino de Carvalho">
@@ -582,7 +586,7 @@
                 </div>
 
                 <!-- João Gualberto -->
-                <div class="col-md-3">
+                <div class="col-sm-6 col-lg-3">
                     <div class="card h-100">
                         <img src="img/joao_gualberto.jpg" class="card-img-top" alt="João Gualberto">
                         <div class="card-body">
@@ -662,42 +666,42 @@
 
             <div class="row g-4 text-center">
 
-                <div class="col-md-4">
+                <div class="col-6 col-md-4">
                     <div class="p-3 border rounded">
                         <h3>1912–1916</h3>
                         <p>Período do conflito</p>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-6 col-md-4">
                     <div class="p-3 border rounded">
                         <h3>10–20 mil</h3>
                         <p>Mortos estimados</p>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-6 col-md-4">
                     <div class="p-3 border rounded">
                         <h3>7 mil</h3>
                         <p>Soldados mobilizados</p>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-6 col-md-4">
                     <div class="p-3 border rounded">
                         <h3>15 km</h3>
                         <p>Faixa de concessão da ferrovia</p>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-6 col-md-4">
                     <div class="p-3 border rounded">
                         <h3>4 anos</h3>
                         <p>Duração da guerra</p>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-6 col-md-4">
                     <div class="p-3 border rounded">
                         <h3>Aviação</h3>
                         <p>Primeiro uso militar no Brasil</p>
@@ -803,7 +807,7 @@
 
 
 
-    <section id="materiais" class="secao-introducao"
+    <section id="materiais" class="secao-introducao secao-materiais"
         style="max-width: 100%; background-color: #f1ead1; padding-top: 20px;">
 
         <div class="introducao-container bloco-conteudo">
@@ -1059,7 +1063,7 @@
                 Este espaço digital tem o objetivo de preservar a memória cabocla e promover o conhecimento científico
                 fundamentado sobre as disputas de terra que moldaram o Meio-Oeste de Santa Catarina.
             </p>
-            <div style="margin-bottom: 25px;">
+            <div class="rodape-links" style="margin-bottom: 25px;">
                 <a href="#topo"
                     style="color: #DDB63A; text-decoration: none; margin: 0 15px; font-weight: bold; font-size: 14px;">Voltar
                     ao Topo ↑</a> |
@@ -1078,6 +1082,21 @@
             </p>
         </div>
     </footer>
+    <script>
+        (function () {
+            const btn = document.getElementById("menuToggle");
+            const menu = document.getElementById("menuPrincipal");
+            if (!btn || !menu) return;
+            function alternar(abrir) {
+                menu.classList.toggle("aberto", abrir);
+                btn.classList.toggle("ativo", abrir);
+                btn.setAttribute("aria-expanded", abrir);
+            }
+            btn.addEventListener("click", () => alternar(!menu.classList.contains("aberto")));
+            menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => alternar(false)));
+            window.addEventListener("resize", () => { if (window.innerWidth > 768) alternar(false); });
+        })();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./js/galeria.js"></script>
 </body>
