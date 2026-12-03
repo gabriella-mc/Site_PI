@@ -915,7 +915,7 @@ margin-top: 45px;
 }
 
 #carouselGaleria img {
-    height: 550px;
+    height: clamp(240px, 55vw, 550px);
     object-fit: cover;
     filter: brightness(85%);
     transition: transform 0.8s ease, filter 0.8s ease;
@@ -988,7 +988,7 @@ section h2 {
     }
 
     #carouselGaleria img {
-        height: 350px;
+        height: clamp(240px, 62vw, 350px);
     }
 
     #carouselGaleria .carousel-caption {
@@ -1131,5 +1131,611 @@ section h2 {
     .monge img {
         max-width: 150px;
         height: auto !important;
+    }
+}
+
+/* =====================================================
+   RESPONSIVIDADE (celulares, tablets e telas pequenas)
+   ===================================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img,
+iframe,
+video {
+    max-width: 100%;
+}
+
+p,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+blockquote {
+    overflow-wrap: break-word;
+}
+
+/* botão hambúrguer (escondido no desktop) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 46px;
+    height: 46px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 50%;
+    background: #DDB63A;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #198754;
+    border-radius: 3px;
+    transition: transform .3s, opacity .3s;
+}
+
+.menu-toggle.ativo span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.ativo span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.ativo span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* tamanhos fluidos (valem para qualquer largura) */
+.titulo-contestado {
+    font-size: clamp(1.9rem, 9vw, 5.5rem);
+    letter-spacing: clamp(0px, .4vw, 4px);
+    white-space: nowrap;
+}
+
+.texto-imagem h1 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    text-align: center;
+}
+
+.monge img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+.card-monge {
+    width: min(340px, 100%);
+}
+
+#monges h2 {
+    font-size: clamp(2rem, 8vw, 65px);
+}
+
+.timeline .evento {
+    max-width: 180px;
+}
+
+/* ---------- Tablets e celulares grandes ---------- */
+@media (max-width: 992px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .search-container {
+        width: 240px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        padding: 8px 14px;
+    }
+
+    .monge {
+        width: 35%;
+    }
+
+    .linha-tempo {
+        width: 92%;
+        padding: 50px 20px;
+    }
+
+    .timeline {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 30px;
+        column-gap: 10px;
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .evento {
+        width: 30%;
+        min-width: 130px;
+    }
+
+    #monges {
+        padding: 60px 20px;
+    }
+
+    .secao-reportagem {
+        width: 92%;
+        padding: 50px 25px;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 768px) {
+
+    /* cabeçalho: logo + hambúrguer na 1ª linha, busca embaixo */
+    .navbar {
+        position: relative;
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .nav-left {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .logo img {
+        width: 70px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 14px;
+        right: 14px;
+        z-index: 1000;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px;
+        background: #f7e7b3;
+        border: 3px solid #198754;
+        border-radius: 20px;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, .25);
+    }
+
+    .menu.aberto {
+        display: flex;
+    }
+
+    .menu a {
+        text-align: center;
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    .search-container {
+        width: 100%;
+    }
+
+    .search-input {
+        font-size: 16px; /* evita zoom automático no iPhone */
+    }
+
+    /* hero */
+    .hero {
+        padding: 10px 15px;
+    }
+
+    .texto-imagem {
+        padding: 5px;
+        margin-bottom: 10px;
+    }
+
+    .monge {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .monge img {
+        max-width: 220px;
+    }
+
+    /* introdução */
+    .secao-introducao {
+        padding: 40px 14px;
+    }
+
+    .introducao-container {
+        padding: 28px 18px;
+        border-width: 4px;
+    }
+
+    .introducao-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .introducao-corpo {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .introducao-corpo p,
+    .bloco-conteudo p {
+        text-align: left;
+    }
+
+    .introducao-destaque::first-letter {
+        font-size: 52px;
+        line-height: 42px;
+    }
+
+    /* linha do tempo na vertical */
+    .linha-tempo {
+        width: 94%;
+        padding: 35px 15px;
+        margin-top: 30px;
+    }
+
+    .linha-tempo h2 {
+        font-size: 1.8rem;
+        padding: 5px 10px;
+        margin-bottom: 30px;
+    }
+
+    .timeline {
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        row-gap: 18px;
+        padding-left: 5px;
+    }
+
+    .timeline::before {
+        display: block;
+        top: 25px;
+        bottom: 25px;
+        left: 30px;
+        width: 5px;
+        height: auto;
+    }
+
+    .timeline .evento {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        text-align: left;
+    }
+
+    .evento:hover {
+        transform: none;
+    }
+
+    .ano {
+        margin: 0;
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        font-size: 13px;
+    }
+
+    .evento p {
+        text-align: left;
+        font-size: 15px;
+        line-height: 1.4;
+        background: #f7e7b3;
+        padding: 10px 14px;
+        border-radius: 14px;
+        flex: 1;
+    }
+
+    /* modal */
+    .modal {
+        padding: 15px;
+    }
+
+    .modal-conteudo {
+        width: 100%;
+        max-height: 88vh;
+        overflow-y: auto;
+        padding: 22px 18px;
+        border-width: 4px;
+    }
+
+    .modal-conteudo h2 {
+        font-size: 1.3rem;
+        margin-bottom: 14px;
+    }
+
+    .modal-conteudo p {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .fechar {
+        font-size: 36px;
+        line-height: 1;
+        padding: 0 6px;
+    }
+
+    /* mapa */
+    .secao-mapa {
+        padding: 40px 14px;
+    }
+
+    .secao-mapa h2 {
+        font-size: 1.7rem;
+    }
+
+    .mapa-container {
+        border-width: 4px;
+        border-radius: 18px;
+    }
+
+    .mapa-container iframe {
+        height: 320px;
+    }
+
+    /* monges */
+    #monges {
+        padding: 45px 14px;
+    }
+
+    #monges h2 {
+        padding: 5px 10px;
+        margin-bottom: 30px;
+    }
+
+    .cards-monges {
+        gap: 24px;
+    }
+
+    .card-monge:hover {
+        transform: none;
+    }
+
+    .card-monge img {
+        height: 230px;
+    }
+
+    /* reportagem */
+    .secao-reportagem {
+        width: 94%;
+        padding: 30px 16px;
+        margin-top: 30px;
+    }
+
+    .reportagem-header {
+        padding: 15px 5px;
+        margin-bottom: 25px;
+    }
+
+    .reportagem-corpo {
+        font-size: 16px;
+    }
+
+    .destaque-texto {
+        font-size: 17px;
+    }
+
+    .box-destaque-interno {
+        padding: 18px;
+    }
+
+    /* seções feitas com Bootstrap */
+    #personagens,
+    #legado,
+    #dados {
+        padding: 45px 0;
+    }
+
+    #personagens h2,
+    #legado h2,
+    #dados h2 {
+        margin-bottom: 30px;
+    }
+
+    #curiosidades {
+        padding: 45px 0;
+    }
+
+    #curiosidades h2 {
+        margin-bottom: 35px;
+    }
+
+    #legado li {
+        padding: 12px 14px;
+    }
+
+    #legado blockquote {
+        padding: 18px;
+    }
+
+    #legado blockquote p {
+        font-size: 1.05rem;
+    }
+
+    #dados .p-3 {
+        padding: 20px 10px !important;
+    }
+
+    #dados h3 {
+        font-size: clamp(1.15rem, 5.5vw, 1.6rem);
+    }
+
+    #dados p {
+        font-size: .9rem;
+    }
+
+    #dados li {
+        padding: 14px 16px;
+    }
+
+    #cacador-guerra {
+        padding: 45px 0;
+    }
+
+    #cacador-guerra img {
+        border-width: 5px;
+        border-radius: 14px;
+    }
+
+    #cacador-guerra .card:hover,
+    #curiosidades .card:hover,
+    #personagens .card:hover,
+    #dados .p-3:hover {
+        transform: none;
+    }
+
+    #cacador-guerra .card p,
+    #cacador-guerra .bg-light p {
+        text-align: left;
+    }
+
+    .bloco-conteudo h3 {
+        font-size: 1.2rem;
+    }
+
+    /* materiais de apoio */
+    .secao-materiais {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .secao-materiais .introducao-container {
+        padding: 22px 16px;
+    }
+
+    .secao-materiais strong {
+        font-size: 16px !important;
+        line-height: 1.4;
+    }
+
+    .secao-materiais a {
+        display: inline-block;
+        padding: 6px 0;
+    }
+
+    /* rodapé */
+    footer {
+        padding: 30px 16px !important;
+        margin-top: 30px !important;
+    }
+
+    .rodape-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 18px;
+    }
+
+    .rodape-links a {
+        margin: 0 !important;
+        padding: 4px 0;
+    }
+}
+
+/* ---------- Celulares pequenos (até 480px) ---------- */
+@media (max-width: 480px) {
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .titulo-contestado {
+        text-shadow:
+            2px 2px 0 #DDB63A,
+            4px 4px 10px rgba(0, 0, 0, .2);
+    }
+
+    .linha-tempo h2,
+    .secao-mapa h2,
+    .introducao-header h2 {
+        font-size: 1.45rem;
+    }
+
+    .secao-reportagem {
+        width: 96%;
+        padding: 25px 14px;
+    }
+
+    .reportagem-header h2 {
+        font-size: 22px;
+    }
+
+    .olho-reportagem {
+        font-size: 16px;
+        padding: 14px 0;
+    }
+
+    .card-monge h3 {
+        font-size: 22px;
+    }
+
+    #carouselGaleria .carousel-control-prev-icon,
+    #carouselGaleria .carousel-control-next-icon {
+        padding: 18px;
+    }
+}
+
+/* ---------- Telas muito estreitas (até 360px) ---------- */
+@media (max-width: 360px) {
+
+    .ano {
+        width: 48px;
+        height: 48px;
+        font-size: 12px;
+    }
+
+    .timeline::before {
+        left: 26px;
+    }
+
+    .evento p {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .menu a {
+        font-size: 15px;
+    }
+}
+
+/* celular deitado (paisagem) */
+@media (max-height: 500px) and (orientation: landscape) {
+    .modal-conteudo {
+        max-height: 92vh;
+    }
+
+    .menu {
+        max-height: 70vh;
+        overflow-y: auto;
     }
 }
